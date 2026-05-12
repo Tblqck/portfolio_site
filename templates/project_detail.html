@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — Abasiekeme Hanson{% endblock %}
+
+{% block side_nav %}{% endblock %}
+{% block slide_counter %}{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ── Layout ── */
+.detail { padding: calc(var(--nav-height) + 4rem) clamp(1.5rem,5vw,4rem) 6rem; max-width: 900px; margin: 0 auto; }
+.detail__back { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:.75rem; letter-spacing:.08em; color:var(--text-muted); margin-bottom:2.5rem; transition:color .2s; }
+.detail__back:hover { color:var(--accent); }
+.detail__label { font-family:var(--font-mono); font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:.75rem; }
+.detail__title { font-size:clamp(1.8rem,4vw,3rem); color:var(--text-primary); margin-bottom:.75rem; line-height:1.1; }
+.detail__tagline { font-family:var(--font-mono); font-size:.9rem; color:var(--text-secondary); margin-bottom:2rem; }
+.detail__stack { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:2.5rem; padding-bottom:2rem; border-bottom:1px solid var(--border); }
+.detail__desc { font-size:.9375rem; color:var(--text-secondary); line-height:1.8; margin-bottom:2rem; }
+
+/* ── Section headers ── */
+.dt-section { margin: 3.5rem 0 1.5rem; }
+.dt-section__label { font-family:var(--font-mono); font-size:.65rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem; }
+.dt-section__title { font-size:1.4rem; color:var(--text-primary); line-height:1.2; }
+
+/* ── Overview / Problem blocks ── */
+.dt-prose { font-size:.9375rem; color:var(--text-secondary); line-height:1.85; }
+
+/* ── Mermaid diagram container ── */
+.dt-diagram { background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:4px; padding:2rem 1.5rem; margin-top:1.25rem; overflow-x:auto; }
+.dt-diagram .mermaid { display:flex; justify-content:center; }
+.dt-diagram .mermaid svg { max-width:100%; height:auto; }
+
+/* ── File tree ── */
+.dt-tree { background:rgba(0,0,0,.35); border:1px solid var(--border); border-radius:4px; padding:1.5rem; margin-top:1.25rem; overflow-x:auto; }
+.dt-tree pre { font-family:var(--font-mono); font-size:.8rem; color:var(--text-secondary); line-height:1.7; margin:0; white-space:pre; }
+.dt-tree pre .tree-file  { color:var(--text-primary); }
+.dt-tree pre .tree-dir   { color:var(--accent); }
+.dt-tree pre .tree-comment { color:var(--text-muted); }
+
+/* ── Feature cards ── */
+.dt-features { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:1.25rem; }
+.dt-feature { background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:4px; padding:1.5rem; transition:border-color .25s, background .25s; }
+.dt-feature:hover { border-color:var(--accent); background:rgba(0,229,255,.03); }
+.dt-feature__title { font-size:.9375rem; font-weight:600; color:var(--text-primary); margin-bottom:.6rem; }
+.dt-feature__body { font-size:.85rem; color:var(--text-secondary); line-height:1.75; margin-bottom:1rem; }
+.dt-feature__points { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.4rem; }
+.dt-feature__points li { font-family:var(--font-mono); font-size:.75rem; color:var(--text-muted); padding-left:1rem; position:relative; }
+.dt-feature__points li::before { content:"›"; position:absolute; left:0; color:var(--accent); }
+
+/* ── Flow steps ── */
+.dt-flow { display:flex; flex-direction:column; gap:0; margin-top:1.25rem; }
+.dt-step { display:grid; grid-template-columns:auto 1fr; gap:0 1.5rem; position:relative; }
+.dt-step:not(:last-child) .dt-step__line { position:absolute; left:calc(1.5rem - 1px); top:2.6rem; bottom:0; width:1px; background:var(--border); }
+.dt-step__num-col { display:flex; flex-direction:column; align-items:center; padding-top:.25rem; }
+.dt-step__dot { width:1.75rem; height:1.75rem; border-radius:50%; border:1px solid var(--accent); background:rgba(0,229,255,.08); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.dt-step__dot span { font-family:var(--font-mono); font-size:.6rem; color:var(--accent); letter-spacing:.05em; }
+.dt-step__connector { flex:1; width:1px; background:var(--border); margin-top:4px; }
+.dt-step__body { padding-bottom:2rem; }
+.dt-step__title { font-size:.9375rem; font-weight:600; color:var(--text-primary); margin-bottom:.4rem; }
+.dt-step__desc { font-size:.875rem; color:var(--text-secondary); line-height:1.75; }
+
+/* ── Stack table ── */
+.dt-stack-table { width:100%; border-collapse:collapse; margin-top:1.25rem; font-size:.875rem; }
+.dt-stack-table thead tr { border-bottom:1px solid var(--border); }
+.dt-stack-table th { font-family:var(--font-mono); font-size:.65rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); text-align:left; padding:.6rem 1rem .6rem 0; font-weight:400; }
+.dt-stack-table td { padding:.75rem 1rem .75rem 0; border-bottom:1px solid rgba(255,255,255,.04); vertical-align:top; }
+.dt-stack-table td:first-child { font-family:var(--font-mono); font-size:.75rem; color:var(--accent); white-space:nowrap; width:180px; }
+.dt-stack-table td:last-child { color:var(--text-secondary); line-height:1.6; }
+.dt-stack-table tr:last-child td { border-bottom:none; }
+
+/* ── Bottom links ── */
+.detail__links { display:flex; gap:1rem; flex-wrap:wrap; padding-top:2.5rem; margin-top:3rem; border-top:1px solid var(--border); }
+
+/* ── Status badge ── */
+.status-badge { display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; }
+.status-badge__dot { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 6px var(--accent); animation:pulse-glow 2s ease-in-out infinite; }
+
+/* ── Responsive ── */
+@media(max-width:640px) {
+    .dt-features { grid-template-columns:1fr; }
+    .dt-stack-table td:first-child { width:120px; }
+}
+
+/* Mermaid overrides for dark theme */
+.mermaid { font-family: var(--font-mono) !important; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="detail">
+    <a href="/projects" class="detail__back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to projects
+    </a>
+
+    <p class="detail__label">Project</p>
+    <h1 class="detail__title">{{ project.title }}</h1>
+    <p class="detail__tagline">{{ project.tagline }}</p>
+
+    <div class="detail__stack">
+        {% for tech in project.stack %}
+        <span class="tag">{{ tech }}</span>
+        {% endfor %}
+        {% if project.status == 'live' %}
+        <span class="status-badge" style="margin-left:auto;align-self:center;">
+            <span class="status-badge__dot"></span>Live
+        </span>
+        {% endif %}
+    </div>
+
+    {% if project.details %}
+    {# ── Rich detail view ── #}
+
+    {# Overview #}
+    {% if project.details.overview %}
+    <div class="dt-section reveal-up">
+        <p class="dt-section__label">Overview</p>
+        <p class="dt-prose">{{ project.details.overview }}</p>
+    </div>
+    {% endif %}
+
+    {# Problem #}
+    {% if project.details.problem %}
+    <div class="dt-section reveal-up">
+        <p class="dt-section__label">The Problem</p>
+        <p class="dt-prose">{{ project.details.problem }}</p>
+    </div>
+    {% endif %}
+
+    {# Architecture diagram #}
+    {% if project.details.architecture_mermaid %}
+    <div class="dt-section reveal-up">
+        <p class="dt-section__label">Architecture</p>
+        <h2 class="dt-section__title">System Design</h2>
+        <div class="dt-diagram">
+            <div class="mermaid">{{ project.details.architecture_mermaid }}</div>
+        </div>
+    </div>
+    {% endif %}
+
+    {# File tree #}
+    {% if project.details.file_tree %}
+    <div class="dt-section reveal-up">
+        <p class="dt-section__label">Project Structure</p>
+        <div class="dt-tree">
+            <pre id="fileTree">{{ project.details.file_tree }}</pre>
+        </div>
+    </div>
+    {% endif %}
+
+    {# Features #}
+    {% if project.details.features %}
+    <div class="dt-section reveal-up">
+        <p class="dt-section__label">Key Features</p>
+        <h2 class="dt-section__title">What it does</h2>
+        <div class="dt-features">
+            {% for feat in project.details.features %}
+            <div class="dt-feature reveal-up">
+                <p class="dt-feature__title">{{ feat.title }}</p>
+                <p class="dt-feature__body">{{ feat.body }}</p>
+                {% if feat.points %}
+                <ul class="dt-feature__points">
+                    {% for pt in feat.points %}
+                    <li>{{ pt }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {# Flow #}
+    {% if project.details.flow %}
+    <div class="dt-section reveal-up">
+        <p class="dt-section__label">How it works</p>
+        <h2 class="dt-section__title">Message Processing Flow</h2>
+        <div class="dt-flow">
+            {% for step in project.details.flow %}
+            <div class="dt-step">
+                <div class="dt-step__num-col">
+                    <div class="dt-step__dot"><span>{{ step.num }}</span></div>
+                    {% if not loop.last %}<div class="dt-step__connector"></div>{% endif %}
+                </div>
+                <div class="dt-step__body">
+                    <p class="dt-step__title">{{ step.title }}</p>
+                    <p class="dt-step__desc">{{ step.body }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {# Stack table #}
+    {% if project.details.stack_table %}
+    <div class="dt-section reveal-up">
+        <p class="dt-section__label">Technical Stack</p>
+        <h2 class="dt-section__title">Technology Breakdown</h2>
+        <table class="dt-stack-table">
+            <thead>
+                <tr>
+                    <th>Layer</th>
+                    <th>Technology</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in project.details.stack_table %}
+                <tr>
+                    <td>{{ row.layer }}</td>
+                    <td>{{ row.tech }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    {% else %}
+    {# ── Fallback for projects without details ── #}
+    <p class="detail__desc">{{ project.description }}</p>
+    {% endif %}
+
+    <div class="detail__links">
+        {% if project.github %}
+        <a href="{{ project.github }}" target="_blank" rel="noopener" class="btn btn--outline">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+        </a>
+        {% endif %}
+        {% if not project.github and project.status == 'live' %}
+        <span class="btn btn--ghost" style="cursor:default;opacity:.5;">Private Repository</span>
+        {% endif %}
+        <a href="/projects" class="btn btn--ghost">All projects</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if project.details and project.details.architecture_mermaid %}
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+        background: '#0d0d0d',
+        primaryColor: '#1a1a1a',
+        primaryTextColor: '#e8e8e2',
+        primaryBorderColor: '#2a2a2a',
+        lineColor: '#00e5ff',
+        secondaryColor: '#111',
+        tertiaryColor: '#0a0a0a',
+        edgeLabelBackground: '#111',
+        clusterBkg: 'rgba(0,229,255,0.04)',
+        clusterBorder: '#2a2a2a',
+        titleColor: '#00e5ff',
+        nodeTextColor: '#e8e8e2',
+        fontFamily: 'var(--font-mono)',
+    },
+    flowchart: {
+        htmlLabels: true,
+        curve: 'basis',
+    }
+});
+</script>
+{% endif %}
+
+<script>
+/* Colorize file tree: dirs vs files vs comments */
+(function(){
+    var el = document.getElementById('fileTree');
+    if (!el) return;
+    var lines = el.textContent.split('\n');
+    var html = lines.map(function(line){
+        if (line.trim() === '') return line;
+        var escaped = line.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        var commentIdx = escaped.indexOf('#');
+        var mainPart = commentIdx >= 0 ? escaped.slice(0, commentIdx) : escaped;
+        var commentPart = commentIdx >= 0 ? escaped.slice(commentIdx) : '';
+        var isDir = /\/$/.test(mainPart.trimEnd()) || (commentIdx < 0 && /\/$/.test(line.trimEnd()));
+        if (!isDir && mainPart.match(/\w+\.\w+/)) {
+            mainPart = mainPart.replace(/(\w+\.\w+)/, '<span class="tree-file">$1</span>');
+        } else if (isDir) {
+            mainPart = mainPart.replace(/([\w_\-]+\/)/, '<span class="tree-dir">$1</span>');
+        }
+        if (commentPart) {
+            commentPart = '<span class="tree-comment">' + commentPart + '</span>';
+        }
+        return mainPart + commentPart;
+    });
+    el.innerHTML = html.join('\n');
+})();
+</script>
+{% endblock %}

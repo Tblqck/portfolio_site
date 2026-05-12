@@ -1,0 +1,266 @@
+[
+    {
+        "id": "cruisepay-integrity-ai",
+        "title": "Cruisepay Integrity AI",
+        "tagline": "AI-Powered Telegram Intelligence & Compliance System",
+        "description": "Advanced AI-driven Telegram monitoring and response system for merchant group intelligence, contract awareness, and product-country rule enforcement. Full end-to-end multi-agent architecture with real-time message ingestion, dual vector databases, and modular reasoning pipeline.",
+        "stack": ["Python", "AsyncIO", "FAISS", "pgvector", "Supabase", "SQLite", "SentenceTransformers", "OpenAI"],
+        "category": ["ai-ml", "bots"],
+        "github": null,
+        "status": "live",
+        "featured": true,
+        "details": {
+            "overview": "Cruisepay Integrity AI is a production-grade multi-agent intelligence system built for merchant compliance operations on Telegram. It monitors live group conversations in real time, retrieves contextual memory across contracts and product-country rules, and generates AI-driven responses that enforce merchant policy — all with sub-second latency. The system was designed to handle the complexity of large-scale merchant operations where manual moderation is impossible and rule enforcement must be automated, accurate, and context-aware.",
+            "problem": "Merchant groups on Telegram process hundreds of messages per hour — product availability queries, contract disputes, country-rule violations, and compliance checks. Manual moderation at this scale is impossible. A single missed rule can result in financial loss or regulatory risk. Cruisepay Integrity AI replaces the manual layer entirely.",
+            "architecture_mermaid": "flowchart LR\n    TG([\"📱 Telegram Groups\\nLive Messages\"])\n    TG -->|Real-time stream| ING[Async Ingestion\\nWorker Pipeline]\n\n    subgraph PIPELINE[\" AI Processing Pipeline \"]\n        direction TB\n        ING --> CTX[Context Builder]\n        CTX --> RSN[Multi-Context\\nReasoning Engine]\n        RSN --> LLM[\"LLM Engine\\nOpenAI · OpenRouter\"]\n    end\n\n    subgraph MEMORY[\" Memory & Retrieval \"]\n        direction TB\n        SUP[(\"☁️ Supabase\\npgvector\")]\n        LOC[(\"💾 SQLite\\n+ FAISS\")]\n        SUP <-->|Auto-sync| LOC\n    end\n\n    CTX <-->|Semantic search| MEMORY\n    MEDIA[\"📎 Media Handler\\nimages · voice · docs\"] --> ING\n    LLM --> RESP[Response Delivery]\n    RESP --> TG",
+            "file_tree": "cruisepay_integrity/\n├── main.py                  # Entry point — starts async workers\n├── ingestion/\n│   ├── telegram_listener.py # Real-time message stream handler\n│   └── media_processor.py   # Images, voice, document handling\n├── context/\n│   ├── builder.py           # Assembles multi-source context\n│   ├── history.py           # Conversation history retrieval\n│   ├── contracts.py         # Contract semantic search\n│   └── rules.py             # Product-country rule lookup\n├── memory/\n│   ├── supabase_store.py    # pgvector cloud vector store\n│   ├── local_store.py       # SQLite + FAISS local cache\n│   └── sync.py              # Auto-sync between stores\n├── reasoning/\n│   ├── engine.py            # Core multi-context LLM reasoning\n│   └── response.py          # Response formatting & delivery\n└── config.py                # Environment & concurrency config",
+            "features": [
+                {
+                    "title": "Real-time Message Ingestion",
+                    "body": "Async worker pipeline ingests live Telegram group messages with concurrency controls and execution limits. Handles spikes of 1,000+ messages per hour without dropping events.",
+                    "points": [
+                        "Async workers with configurable execution limits",
+                        "Priority queue for compliance-critical messages",
+                        "Media handling — images, voice notes, documents",
+                        "Graceful backpressure under high load"
+                    ]
+                },
+                {
+                    "title": "Dual-Database Vector Architecture",
+                    "body": "Combines cloud and local vector stores for a best-of-both approach: Supabase pgvector for persistence and multi-device sync, local SQLite + FAISS for sub-millisecond retrieval latency.",
+                    "points": [
+                        "Supabase pgvector — cloud persistence, cross-session memory",
+                        "SQLite + FAISS — local cache for low-latency semantic search",
+                        "Automated bidirectional sync keeps both stores consistent",
+                        "Embeddings generated with SentenceTransformers"
+                    ]
+                },
+                {
+                    "title": "Multi-Context Reasoning Engine",
+                    "body": "Before calling the LLM, the context builder assembles three independent knowledge layers — conversation history, relevant contracts, and product-country rules — into a single structured prompt.",
+                    "points": [
+                        "Conversation history: last N turns with semantic weighting",
+                        "Contract retrieval: top-K relevant contract clauses via vector search",
+                        "Rule engine: product-country compliance matrix lookup",
+                        "Context truncation with priority preservation for long threads"
+                    ]
+                },
+                {
+                    "title": "Modular AI Pipeline",
+                    "body": "Context building, reasoning, and response delivery are fully decoupled layers. Each can be swapped or upgraded independently — switching LLM providers requires a single config change.",
+                    "points": [
+                        "LLM-agnostic: supports OpenAI GPT-4o, OpenRouter, local models",
+                        "Context layer is model-independent",
+                        "Response layer handles Telegram formatting, markdown, file attachments",
+                        "Observability hooks at every pipeline stage"
+                    ]
+                }
+            ],
+            "flow": [
+                {
+                    "num": "01",
+                    "title": "Message arrives in Telegram group",
+                    "body": "A merchant posts a message — a product query, a contract question, or a potential rule violation. The async listener captures it immediately."
+                },
+                {
+                    "num": "02",
+                    "title": "Ingestion worker picks it up",
+                    "body": "The message enters the async worker queue. If media is attached, the media processor extracts text from images or transcribes voice notes before passing downstream."
+                },
+                {
+                    "num": "03",
+                    "title": "Context builder assembles memory",
+                    "body": "Three parallel vector searches run: conversation history, relevant contracts, and applicable product-country rules. Results are ranked by semantic relevance and assembled into a structured context block."
+                },
+                {
+                    "num": "04",
+                    "title": "LLM reasoning generates response",
+                    "body": "The reasoning engine passes the assembled context to the LLM with a compliance-aware system prompt. The model reasons over contracts and rules to produce an accurate, policy-aligned response."
+                },
+                {
+                    "num": "05",
+                    "title": "Response delivered back to group",
+                    "body": "The formatted response is sent back to the Telegram group. The full exchange — message, context used, and response — is stored in both vector databases for future retrieval."
+                }
+            ],
+            "stack_table": [
+                {"layer": "Language", "tech": "Python 3.11"},
+                {"layer": "Concurrency", "tech": "AsyncIO — async workers with execution limits"},
+                {"layer": "Vector Search (Cloud)", "tech": "pgvector on Supabase — persistent semantic memory"},
+                {"layer": "Vector Search (Local)", "tech": "FAISS + SQLite — low-latency local retrieval"},
+                {"layer": "Embeddings", "tech": "SentenceTransformers — all-MiniLM-L6-v2"},
+                {"layer": "LLM Engine", "tech": "OpenAI GPT-4o · OpenRouter (multi-provider)"},
+                {"layer": "Bot Framework", "tech": "Telegram Bot API — python-telegram-bot"},
+                {"layer": "Media Processing", "tech": "Pillow · pydub — image & voice handling"}
+            ]
+        }
+    },
+    {
+        "id": "finance-assistant-bot",
+        "title": "AI Personal Finance Bot",
+        "tagline": "Smart Telegram bot for expense tracking and PDF analytics",
+        "description": "Python-powered Telegram bot that tracks expenses, generates AI-driven insights, and produces PDF analytics reports. Integrates Mixtral-8x7B for natural language understanding of spending patterns.",
+        "stack": ["Python", "Pandas", "Mixtral-8x7B", "Matplotlib", "ReportLab", "Telegram API"],
+        "category": ["ai-ml", "bots", "data"],
+        "github": "https://github.com/Tblqck/Personal_finance",
+        "status": "live",
+        "featured": true
+    },
+    {
+        "id": "superhero-ai-betting",
+        "title": "Super Hero AI – Betting Analyzer",
+        "tagline": "Computer vision system for outcome prediction via OCR and ML",
+        "description": "Computer vision system for SportyBet outcome prediction. Uses OCR to extract match data from screenshots and applies ML classification models to predict results in real time.",
+        "stack": ["Python", "OpenCV", "Tesseract OCR", "scikit-learn"],
+        "category": ["ai-ml"],
+        "github": "https://github.com/Tblqck/bot",
+        "status": "live",
+        "featured": true
+    },
+    {
+        "id": "proxy-data-pipeline",
+        "title": "Proxy Data Pipeline",
+        "tagline": "High-performance scraping, testing and classification — 15+ sources",
+        "description": "High-performance proxy scraping and validation system integrating 15+ source providers. Threaded validation pipeline with quality classification and a Telegram bot interface for on-demand access.",
+        "stack": ["Python", "Threading", "Requests", "Telegram API"],
+        "category": ["data", "bots"],
+        "github": "https://github.com/Tblqck/proxy_bot",
+        "status": "live",
+        "featured": false
+    },
+    {
+        "id": "solana-auto-trade",
+        "title": "Solana Auto-Trade System",
+        "tagline": "Fully automated Solana DEX bot — dual ML models, 5-layer risk pipeline, Jupiter on-chain execution",
+        "description": "Automated Solana token trading system powered by dual ML models. Integrates GeckoTerminal API for real-time market data and executes trades based on combined model predictions and confidence thresholds.",
+        "stack": ["Python", "scikit-learn", "GeckoTerminal API", "Solana Web3", "Jupiter", "SQLite", "AWS EC2"],
+        "category": ["ai-ml", "crypto"],
+        "github": "https://github.com/Tblqck/Auto_solana_trade",
+        "status": "live",
+        "featured": false,
+        "details": {
+            "overview": "Solana Auto-Trade is a production-grade algorithmic trading system that runs fully autonomously in 12-hour sessions. It scrapes token pairs and OHLC candles from Solana DEXes, feeds the data through a sklearn ML pipeline to generate BUY signals, passes every signal through a 3-stage risk gate, and executes on-chain swaps via the Jupiter aggregator — all without manual intervention. Risk is managed continuously across every open position using a hard stop, a trailing stop, and a 6-tier profit protection ratchet that locks in gains as price rises. The system has been designed around one principle: every layer that can be pure and stateless is, and every layer that touches money has an explicit fallback.",
+            "problem": "Manual trading on Solana DEX pairs is structurally impossible at scale. Hundreds of token pairs move simultaneously, positions need monitoring every minute, and risk rules must be enforced with zero exceptions. A single missed stoploss on a low-liquidity token can wipe a disproportionate share of capital. This system replaces the entire manual layer — from identifying opportunities with ML, to filtering dangerous tokens before entry, to autonomously closing positions the moment risk thresholds are crossed.",
+            "architecture_mermaid": "flowchart TB\n    DEX([\"DEX API\\nGeckoTerminal · CoinGecko\"]) -->|\"1-min OHLC candles\"| DB[(\"SQLite\\nohlc_data\")]\n\n    subgraph SIGNAL[\" AI Signal Pipeline \"]\n        direction TB\n        DB --> FEAT[\"Feature Engineering\\nreturn · vol_ratio · body_ratio · close_vs_mean\"]\n        FEAT --> CLF[\"Classifier\\nclf_prob ≥ 0.50 → BUY\"]\n        FEAT --> REG[\"Regressor\\nreg_pred stored\"]\n        CLF -->|\"BUY decision\"| AI_OUT[(\"ai_thought\")]\n    end\n\n    subgraph RISK[\" Risk Gates \"]\n        direction TB\n        AI_OUT -->|\"decision = 1\"| LG[\"LossGuard\\ndump < 12% · drawdown < 20%\"]\n        LG -->|\"SAFE\"| SPARK[\"Entry Spark\\nreturn ≥ 0.1% · vol_ratio ≥ 1.0×\"]\n    end\n\n    SPARK -->|\"SPARK confirmed\"| Q[(\"pending_trades\")]\n    Q --> BUILD[\"Signal Builder\\nallocation · SELL-first order\"]\n    BUILD --> PF[\"Preflight\\nSOL gas · USDC balance checks\"]\n    PF -->|\"approved signals\"| JUP[\"Jupiter DEX\\non-chain swap\"]\n\n    JUP -->|\"BUY confirmed\"| LIVE[(\"live_trades OPEN\")]\n\n    subgraph MANAGE[\" Continuous Position Management \"]\n        direction TB\n        LIVE --> SL[\"Stoploss Orch\\nhard -10% · trailing peak × 0.90\"]\n        SL --> RT[\"Profit Ratchet\\n+2% → BE · +10% → lock 5% · +100% → lock 60%\"]\n        RT --> FB[\"Fallback Sell\\nflat > 20 min · delta < 0.1%\"]\n    end\n\n    FB -->|\"SELL trigger\"| Q",
+            "file_tree": "sol_trade/\n├── main.py                        # 12-hour session orchestrator\n├── config.yaml                    # All thresholds, paths, model config\n├── master_control.csv             # ON/OFF flags per module\n│\n├── core/\n│   ├── config.py                  # USDC_MINT, token decimal registry\n│   ├── db_utils.py                # get_db_connection() factory\n│   └── db_schema/                 # Table creation + reset scripts\n│\n├── data/\n│   ├── get_pairs.py               # One-shot DEX pair scraper\n│   ├── Data_Loop.py               # Background OHLC daemon\n│   ├── Data_Loop_core.py          # Scrape → write to ohlc_data\n│   ├── utils_prices.py            # Batched price fetch with retry-backoff\n│   └── fetch_coingecko_ohlc.py    # CoinGecko OHLC + GeckoTerminal fallback\n│\n├── ai/\n│   ├── ohlc_predictor.py          # Feature engineering + model inference\n│   ├── ai_orch.py                 # Single-cycle: predict → enrich → upsert\n│   ├── aibot.py                   # Module gate + configurable loop\n│   ├── trade_enricher.py          # Adds price, timestamp, decision codes\n│   └── ai_signal_updater.py       # Upsert enriched signals → ai_thought\n│\n├── risk/\n│   ├── LossGuard.py               # Pure: worst-candle dump + drawdown\n│   ├── entry.py                   # LossGuard orch + 1-hour cooldown\n│   ├── entry_spark.py             # Momentum gate: return + volume confirm\n│   ├── stoploss_core.py           # Pure: hard stop + trailing stop logic\n│   ├── stoploss_orchestrator.py   # Reads DB, runs core, writes sell list\n│   ├── stoploss_tightener_core.py # Pure: 6-tier profit ratchet\n│   └── stoploss_tightener_orch.py # Runs tightener across all open positions\n│\n├── signals/\n│   ├── signal_pipeline.py         # 5-step deterministic pass per cycle\n│   ├── watcher.py                 # Top-level daemon: gate + DataLoop + loop\n│   └── watcher_core.py            # Queues trades, launches trade subprocess\n│\n├── trading/\n│   ├── trade.py                   # Orchestrator: lock → signals → execute\n│   ├── trade_2.py                 # BUY/SELL signal builder + dedup guard\n│   ├── trade_orch_pipeline.py     # SELL-first batch, retry, wallet update\n│   ├── trade_shadow.py            # Translates signals → execute_swap() calls\n│   ├── trade_engine.py            # Jupiter swap via Solana RPC\n│   ├── trade_tracker.py           # Polls Alchemy for tx confirmation\n│   └── signer.py                  # Signs VersionedTransaction from .env key\n│\n├── wallet/\n│   ├── wallet_state.py            # On-chain balance snapshot\n│   └── allocation_manager.py      # USDC per slot, recycled capital pool\n│\n├── sync/\n│   ├── bridge_aws.py              # SSH to EC2 via paramiko\n│   └── update_pipeline.py         # Full 5-step sync pipeline\n│\n├── simulation/                    # Dev/backtest only — never deployed\n├── models/                        # model_classifier.pkl · model_regressor.pkl\n└── db_files/                      # SQLite databases (live · local · archive)",
+            "features": [
+                {
+                    "title": "Dual ML Signal Engine",
+                    "body": "A sklearn classifier and regressor run in parallel on the same 9-feature set derived from 1-minute OHLC candles. Only the classifier gates entry — the regressor output is stored for analysis. Features are engineered per-pair using rolling windows so the model captures momentum, volatility regime, and volume surges on the final candle.",
+                    "points": [
+                        "9 engineered features: return, return_3, return_10, rolling_vol, volume_ratio, body_ratio, close_vs_mean",
+                        "Classifier threshold: clf_prob ≥ 0.50 → BUY (configurable in config.yaml)",
+                        "Full OHLC history fed per pair; only last row output consumed",
+                        "Regressor prediction stored in ai_thought for future use"
+                    ]
+                },
+                {
+                    "title": "3-Stage Pre-Entry Risk Gate",
+                    "body": "Before any trade is queued, a BUY signal must pass three sequential filters. LossGuard blocks tokens with dangerous candle patterns. Entry Spark confirms the market is actively moving. Together they ensure only clean, high-conviction entries reach the execution layer.",
+                    "points": [
+                        "LossGuard: blocks if worst candle dump ≥ 12% or rolling drawdown ≥ 20% over 200 candles",
+                        "LossGuard 1-hour cooldown — reuses scan result within the window to avoid redundant work",
+                        "Entry Spark: last candle return ≥ 0.1% AND volume ratio ≥ 1.0× 10-candle average",
+                        "HELD pairs are not blocked permanently — re-evaluated on the next pipeline cycle"
+                    ]
+                },
+                {
+                    "title": "6-Tier Profit Protection Ratchet",
+                    "body": "Every open position is protected by two independent engines running every cycle. The stoploss orchestrator handles the hard floor and trailing stop. The tightener ratchets the stop upward through six profit tiers — locking in gains as the position moves in favour. The stop never loosens.",
+                    "points": [
+                        "+2% profit → stop raised to entry (break-even, capital can no longer be lost)",
+                        "+10% profit → lock 5% · trailing activates at peak × 0.90",
+                        "+50% profit → lock 30% · trailing takes over from tiers above +30% peak",
+                        "+100% profit → lock 60% · trail at peak × 0.90 locks 80%+ at full extension"
+                    ]
+                },
+                {
+                    "title": "Jupiter On-Chain Execution",
+                    "body": "All swaps go through Jupiter, Solana's leading DEX aggregator, for best-route price execution. The execution pipeline enforces SELL-before-BUY ordering, runs up to 3 re-quote retries per signal, and polls Alchemy RPC for on-chain confirmation with a 30-second window. Freed capital from SELLs is recycled immediately into the allocation pool for the next BUY.",
+                    "points": [
+                        "SELL-first ordering prevents capital being locked in simultaneous buys",
+                        "3 re-quote / re-send retries per signal before marking as failed",
+                        "30-second confirmation window: 15 × 2s polls via Alchemy RPC",
+                        "Recycled slot system: SELL proceeds re-enter the pool with priority over new allocations"
+                    ]
+                }
+            ],
+            "flow": [
+                {
+                    "num": "01",
+                    "title": "OHLC ingestion runs continuously in the background",
+                    "body": "A daemon thread scrapes 1-minute OHLC candles for all supported token pairs from the DEX every cycle, writing new rows to SQLite. A separate one-shot scraper refreshes the pair list at session start. CoinGecko provides OHLC with GeckoTerminal as a fallback."
+                },
+                {
+                    "num": "02",
+                    "title": "AI engine classifies every pair",
+                    "body": "The signal pipeline reads all OHLC data, engineers 9 rolling features per pair, and runs the sklearn classifier. Pairs with clf_prob ≥ 0.50 receive a BUY decision and are written to the ai_thought table. The regressor runs in parallel and its output is stored but does not gate entry."
+                },
+                {
+                    "num": "03",
+                    "title": "LossGuard scans BUY candidates for danger",
+                    "body": "Each AI-selected pair is checked against 200 candles of history. If the worst single-candle wick exceeds 12% or the rolling drawdown exceeds 20%, the pair is BLOCKED. Results are cached for 1 hour — a token that was safe 30 minutes ago does not need rescanning."
+                },
+                {
+                    "num": "04",
+                    "title": "Entry Spark confirms active momentum",
+                    "body": "SAFE pairs pass through one final check: the last candle must show at least 0.1% upward movement and volume above the 10-candle rolling average. This filters out flat or directionless entries where the AI signal is real but the market hasn't started moving yet."
+                },
+                {
+                    "num": "05",
+                    "title": "Trade is queued and executed on-chain",
+                    "body": "Confirmed signals are queued in pending_trades with a 60-second expiry. The signal builder assigns USDC allocation from recycled SELL proceeds first, then from the dynamic 5-slot pool. After a SOL gas and USDC balance preflight, Jupiter executes the swap on-chain."
+                },
+                {
+                    "num": "06",
+                    "title": "Position is managed autonomously until exit",
+                    "body": "Every pipeline cycle runs the stoploss orchestrator and profit ratchet across all open positions — independent of AI state. The hard stop triggers at -10% from entry. The profit ratchet locks in gains at six tiers from break-even to 60%. A fallback sell force-closes positions stuck flat for over 20 minutes."
+                }
+            ],
+            "stack_table": [
+                {"layer": "Language", "tech": "Python 3.11 — async-capable, daemon threads for concurrent agents"},
+                {"layer": "ML Models", "tech": "scikit-learn — binary classifier (BUY/NO_TRADE) + continuous regressor"},
+                {"layer": "Market Data", "tech": "GeckoTerminal API · CoinGecko OHLC — with gap-fill and fallback logic"},
+                {"layer": "DEX Execution", "tech": "Jupiter Aggregator v6 — best-route swaps across all Solana DEXes"},
+                {"layer": "Blockchain", "tech": "Solana Web3 · Solders — VersionedTransaction signing from .env keypair"},
+                {"layer": "Tx Confirmation", "tech": "Alchemy RPC — 15×2s polling with retry-backoff per signal"},
+                {"layer": "Database", "tech": "SQLite — local signal DB + live DB mirrored to AWS EC2 via paramiko SSH"},
+                {"layer": "Risk Engine", "tech": "Custom pure-function stoploss + 6-tier profit ratchet — zero side effects"},
+                {"layer": "Session Control", "tech": "CSV flags (master_control, controller) + module_control DB table"}
+            ]
+        }
+    },
+    {
+        "id": "britishmigrate-crawler",
+        "title": "BritishMigrate Crawler",
+        "tagline": "AI web crawler for UK immigration data summarization",
+        "description": "Intelligent web crawler that aggregates UK immigration policy data across multiple government and advisory sources, then generates AI-powered summaries for use in migration advisory platforms.",
+        "stack": ["Python", "BeautifulSoup", "Requests", "NLP"],
+        "category": ["ai-ml", "data"],
+        "github": "https://github.com/Tblqck/Britishmigrate_crawler",
+        "status": "live",
+        "featured": false
+    },
+    {
+        "id": "construction-task-classifier",
+        "title": "Construction Task Classifier",
+        "tagline": "NLP model predicting construction tasks from text descriptions",
+        "description": "Machine learning model that classifies construction project tasks from free-text descriptions using scikit-learn pipelines and transformer-based sentence embeddings for feature extraction.",
+        "stack": ["Python", "scikit-learn", "Transformers", "HuggingFace"],
+        "category": ["ai-ml"],
+        "github": "https://github.com/Tblqck/construction-task-classifier",
+        "status": "live",
+        "featured": false
+    },
+    {
+        "id": "arbitrage-bot",
+        "title": "Arbitrage Bot (CEX Monitor)",
+        "tagline": "Crypto arbitrage system with async execution and PnL tracking",
+        "description": "High-frequency crypto arbitrage monitor across centralized exchanges using the ccxt library. Async execution engine with real-time PnL tracking, spread alerting, and position management.",
+        "stack": ["Python", "ccxt", "AsyncIO", "Pandas"],
+        "category": ["crypto", "data"],
+        "github": "https://github.com/Tblqck/bot",
+        "status": "live",
+        "featured": false
+    }
+]

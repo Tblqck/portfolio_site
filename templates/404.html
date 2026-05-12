@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}404 — Page Not Found{% endblock %}
+{% block side_nav %}{% endblock %}
+{% block slide_counter %}{% endblock %}
+
+{% block content %}
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background-image:url('{{ url_for('static', filename='img/hero-bg.png') }}');background-size:cover;background-position:center;z-index:0;"></div>
+    <div style="position:relative;z-index:1;">
+        <p style="font-family:var(--font-mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;">Error 404</p>
+        <h1 style="font-family:var(--font-heading);font-size:clamp(3rem,8vw,7rem);font-weight:700;color:var(--text-primary);line-height:1;margin-bottom:1rem;">Not found.</h1>
+        <p style="color:var(--text-secondary);margin-bottom:2.5rem;font-size:.9375rem;">This page doesn't exist or has been moved.</p>
+        <a href="/" class="btn btn--outline">Go home</a>
+    </div>
+</div>
+{% endblock %}

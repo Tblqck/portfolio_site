@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% block title %}Abasiekeme Hanson — AI Engineer & Automation Developer{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hero.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ══════════════════════════════════════════════
+     SECTION 01 — HERO
+══════════════════════════════════════════════ -->
+<section class="section hero" id="section-0" data-section="0">
+
+    <!-- Layered backgrounds -->
+    <div class="hero__bg"         aria-hidden="true"></div>
+    <div class="hero__spotlight"  aria-hidden="true"></div>
+    <div class="hero__dot-grid"   aria-hidden="true"></div>
+
+    <!-- LEFT — Text content -->
+    <div class="hero__content reveal-left">
+
+        <p class="hero__overline">
+            <span class="hero__overline-dot"></span>
+            AI Engineer &amp; Automation Developer
+        </p>
+
+        <h1 class="hero__headline">
+            Build systems<br>
+            that <span class="hero__typewriter" id="typewriter" aria-label="think">think.</span>
+        </h1>
+
+        <div class="hero__divider" aria-hidden="true"></div>
+
+        <p class="hero__name">Abasiekeme Hanson</p>
+        <p class="hero__location">Lagos, Nigeria</p>
+
+        <p class="hero__bio">
+            Designing intelligent automation systems — from multi-agent AI pipelines
+            and Telegram bots to crypto trading frameworks and data engineering tools.
+        </p>
+
+        <div class="hero__actions">
+            <a href="/projects" class="btn btn--outline">View Projects</a>
+            <a href="{{ site.github }}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                </svg>
+                GitHub
+            </a>
+        </div>
+    </div>
+
+    <!-- RIGHT — Visual composition -->
+    <div class="hero__visual reveal-right" aria-hidden="true">
+        <img src="{{ url_for('static', filename='img/hero-glow.png') }}"
+             alt="" class="hero__glow">
+        <img src="{{ url_for('static', filename='img/circle-decoration.png') }}"
+             alt="" class="hero__rings">
+
+        <!-- Code terminal — the "product" -->
+        <div class="terminal">
+            <div class="terminal__header">
+                <span class="terminal__dot terminal__dot--red"></span>
+                <span class="terminal__dot terminal__dot--yellow"></span>
+                <span class="terminal__dot terminal__dot--green"></span>
+                <span class="terminal__filename">agent.py</span>
+            </div>
+            <div class="terminal__body">
+<pre class="terminal__code"><span class="t-kw">import</span> asyncio
+<span class="t-kw">from</span> cruisepay <span class="t-kw">import</span> IntegrityAI
+
+agent <span class="t-op">=</span> IntegrityAI(
+    vector_db<span class="t-op">=</span><span class="t-str">"supabase"</span>,
+    model<span class="t-op">=</span><span class="t-str">"gpt-4o"</span>
+)
+
+<span class="t-kw">await</span> agent.<span class="t-fn">monitor</span>(
+    group_id<span class="t-op">=</span><span class="t-num">1249382</span>
+)  <span class="t-cmt"># 1.2k msgs / day</span>
+<span class="terminal__cursor"></span></pre>
+            </div>
+        </div>
+
+        <!-- Annotation callouts -->
+        <div class="annotation annotation--tr">
+            <span class="annotation__label">FAISS + pgvector</span>
+            <span class="annotation__line"></span>
+            <span class="annotation__dot"></span>
+        </div>
+        <div class="annotation annotation--bl">
+            <span class="annotation__dot"></span>
+            <span class="annotation__line"></span>
+            <span class="annotation__label">Async · Multi-agent</span>
+        </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-hint__text">SCROLL</span>
+        <span class="scroll-hint__line"></span>
+    </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 02 — FEATURED PROJECTS
+══════════════════════════════════════════════ -->
+<section class="section featured" id="section-1" data-section="1">
+    <div class="featured__bg" aria-hidden="true"></div>
+
+    <div class="section__inner">
+        <div class="section__header reveal-up">
+            <p class="section__label">Selected Work</p>
+            <h2 class="section__title">Featured Projects</h2>
+            <img src="{{ url_for('static', filename='img/divider.png') }}"
+                 alt="" class="section__divider" aria-hidden="true">
+        </div>
+
+        <div class="project-grid">
+            {% for project in featured_projects %}
+            <article class="project-card reveal-up" style="--delay: {{ loop.index0 * 0.1 }}s">
+                <div class="project-card__bg" aria-hidden="true"></div>
+                <div class="project-card__inner">
+                    <div class="project-card__top">
+                        <span class="project-card__number">0{{ loop.index }}</span>
+                        <div class="project-card__tags">
+                            {% for tech in project.stack[:3] %}
+                            <span class="tag">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <h3 class="project-card__title">{{ project.title }}</h3>
+                    <p class="project-card__tagline">{{ project.tagline }}</p>
+                    <p class="project-card__desc">{{ project.description[:140] }}...</p>
+                    <div class="project-card__footer">
+                        <a href="/projects/{{ project.id }}" class="project-card__link">
+                            View case study
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        {% if project.github %}
+                        <a href="{{ project.github }}" target="_blank" rel="noopener noreferrer" class="project-card__github" aria-label="GitHub">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="featured__cta reveal-up">
+            <a href="/projects" class="btn btn--outline">View all projects</a>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 03 — SKILLS SNAPSHOT
+══════════════════════════════════════════════ -->
+<section class="section skills-snap" id="section-2" data-section="2">
+
+    <div class="section__inner">
+        <div class="section__header reveal-up">
+            <p class="section__label">Capabilities</p>
+            <h2 class="section__title">What I Work With</h2>
+            <img src="{{ url_for('static', filename='img/divider.png') }}"
+                 alt="" class="section__divider" aria-hidden="true">
+        </div>
+
+        <div class="skills-snap__grid">
+            {% for cat in skills.categories %}
+            <div class="skills-cat reveal-up" style="--delay: {{ loop.index0 * 0.08 }}s">
+                <h3 class="skills-cat__name">{{ cat.name }}</h3>
+                <div class="skills-cat__tags">
+                    {% for skill in cat.skills %}
+                    <span class="tag tag--dim">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Stats row -->
+        <div class="stats-row reveal-up">
+            {% for stat in skills.stats %}
+            <div class="stat">
+                <span class="stat__value">{{ stat.value }}</span>
+                <span class="stat__label">{{ stat.label }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 04 — CTA
+══════════════════════════════════════════════ -->
+<section class="section cta-section" id="section-3" data-section="3">
+    <div class="cta-section__glow" aria-hidden="true"></div>
+
+    <div class="section__inner cta-section__inner reveal-up">
+        <p class="section__label">Open to opportunities</p>
+        <h2 class="cta-section__title">Let's build something.</h2>
+        <p class="cta-section__sub">
+            Looking for an AI engineer, automation developer, or data scientist?
+            I'm available for contract work and full-time roles.
+        </p>
+        <div class="cta-section__actions">
+            <a href="/contact" class="btn btn--outline">Get in touch</a>
+            <a href="/about"   class="btn btn--ghost">About me</a>
+        </div>
+        <p class="cta-section__email">
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </p>
+    </div>
+
+    <div class="cta-section__rings" aria-hidden="true">
+        <img src="{{ url_for('static', filename='img/circle-decoration.png') }}" alt="">
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/typewriter.js') }}"></script>
+{% endblock %}

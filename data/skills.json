@@ -1,0 +1,30 @@
+{
+    "categories": [
+        {
+            "name": "Programming & AI",
+            "skills": ["Python", "Machine Learning", "NLP", "OpenAI APIs", "Computer Vision", "OpenRouter"]
+        },
+        {
+            "name": "Data Engineering",
+            "skills": ["ETL Pipelines", "FAISS", "pgvector", "SQLite", "Pandas", "JSON Systems"]
+        },
+        {
+            "name": "APIs & Bots",
+            "skills": ["Telegram Bot API", "REST APIs", "AsyncIO", "Google Drive API", "WebSockets"]
+        },
+        {
+            "name": "Tools & Infra",
+            "skills": ["Git", "AWS", "Oracle VPS", "VS Code", "Google Colab", "YAML", "Docker"]
+        },
+        {
+            "name": "Visualization",
+            "skills": ["Matplotlib", "ReportLab", "Pandas", "Excel Dashboards"]
+        }
+    ],
+    "stats": [
+        {"label": "Projects Shipped", "value": "8+"},
+        {"label": "Years Building", "value": "4+"},
+        {"label": "AI Systems", "value": "5+"},
+        {"label": "Bots Deployed", "value": "3+"}
+    ]
+}

@@ -1,0 +1,388 @@
+{% extends "base.html" %}
+{% block title %}About — Abasiekeme Hanson{% endblock %}
+{% block meta_desc %}AI Engineer and Automation Developer. Learn about Abasiekeme Hanson's professional journey, skills, and experience.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hero.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+{% endblock %}
+
+{% block side_nav %}
+<nav class="side-nav" id="sideNav" aria-label="Section navigation">
+    <button class="side-nav__dot active" data-index="0" aria-label="Profile"></button>
+    <button class="side-nav__dot"        data-index="1" aria-label="Experience"></button>
+    <button class="side-nav__dot"        data-index="2" aria-label="Skills"></button>
+    <button class="side-nav__dot"        data-index="3" aria-label="Education"></button>
+    <button class="side-nav__dot"        data-index="4" aria-label="Publications"></button>
+</nav>
+{% endblock %}
+
+{% block slide_counter %}
+<div class="slide-counter" id="slideCounter" aria-hidden="true">
+    <span class="slide-counter__current">01</span>
+    <span class="slide-counter__sep">/</span>
+    <span class="slide-counter__total">05</span>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- ══════════════════════════════════════════════
+     SECTION 01 — PROFILE HERO
+══════════════════════════════════════════════ -->
+<section class="section about-hero" id="section-0" data-section="0">
+    <div class="about-hero__bg"       aria-hidden="true"></div>
+    <div class="about-hero__spotlight" aria-hidden="true"></div>
+    <div class="about-hero__dot-grid"  aria-hidden="true"></div>
+
+    <!-- LEFT: Avatar + rings -->
+    <div class="about-hero__visual reveal-left" aria-hidden="true">
+        <img src="{{ url_for('static', filename='img/hero-glow.png') }}"
+             alt="" class="about-hero__glow">
+        <img src="{{ url_for('static', filename='img/circle-decoration.png') }}"
+             alt="" class="about-hero__rings">
+        <div class="about-hero__avatar">
+            <img src="{{ url_for('static', filename='img/profile.png') }}"
+                 alt="Abasiekeme Hanson">
+        </div>
+        <!-- Annotation callouts -->
+        <div class="annotation annotation--tr">
+            <span class="annotation__label">Lagos, Nigeria</span>
+            <span class="annotation__line"></span>
+            <span class="annotation__dot"></span>
+        </div>
+        <div class="annotation annotation--bl">
+            <span class="annotation__dot"></span>
+            <span class="annotation__line"></span>
+            <span class="annotation__label">Open to opportunities</span>
+        </div>
+    </div>
+
+    <!-- RIGHT: Bio + CV download -->
+    <div class="about-hero__content reveal-right">
+        <p class="section__label">About Me</p>
+        <h1 class="about-hero__name">Abasiekeme<br>Hanson</h1>
+        <p class="about-hero__title">AI Engineer &amp; Automation Developer</p>
+
+        <div class="hero__divider" aria-hidden="true"></div>
+
+        <p class="about-hero__bio">
+            Innovative and hands-on AI Engineer and Automation Developer with proven expertise
+            in building intelligent systems that connect data, automation, and analytics.
+            Experienced in Python-based system architecture, data pipelines, and AI integration,
+            with successful deployments across personal finance, proxy intelligence,
+            computer vision, and crypto trading frameworks.
+        </p>
+        <p class="about-hero__bio">
+            Former Head Data Scientist at Migrate AI, where I led the design of
+            machine learning data pipelines and model-ready datasets. At Dulux Nigeria,
+            I delivered data-driven insights that improved operational decision-making
+            and reporting efficiency.
+        </p>
+
+        <div class="about-hero__meta">
+            <span class="about-meta__item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                Lagos, Nigeria
+            </span>
+            <span class="about-meta__item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            </span>
+            {% if site.github %}
+            <span class="about-meta__item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                </svg>
+                <a href="{{ site.github }}" target="_blank" rel="noopener">{{ site.github | replace("https://", "") }}</a>
+            </span>
+            {% endif %}
+        </div>
+
+        <div class="about-hero__actions">
+            <a href="/cv/download" class="btn btn--cv" aria-label="Download CV PDF">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Download CV
+            </a>
+            <a href="/contact" class="btn btn--ghost">Get in touch</a>
+            <a href="/projects" class="btn btn--ghost">View projects</a>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 02 — WORK EXPERIENCE
+══════════════════════════════════════════════ -->
+<section class="section experience" id="section-1" data-section="1">
+    <div class="experience__bg" aria-hidden="true"></div>
+
+    <div class="section__inner">
+        <div class="section__header reveal-up">
+            <p class="section__label">Experience</p>
+            <h2 class="section__title">Work History</h2>
+            <img src="{{ url_for('static', filename='img/divider.png') }}"
+                 alt="" class="section__divider" aria-hidden="true">
+        </div>
+
+        <div class="timeline">
+
+            <!-- Job 1 — Current -->
+            <div class="timeline__item reveal-up" style="--delay: 0.05s">
+                <div class="timeline__marker">
+                    <div class="timeline__dot timeline__dot--active"></div>
+                    <div class="timeline__connector"></div>
+                </div>
+                <div class="timeline__card">
+                    <div class="timeline__top">
+                        <div>
+                            <h3 class="timeline__role">Head Data Scientist</h3>
+                            <p class="timeline__company">Migrate AI (Jeff Africa)</p>
+                        </div>
+                        <div class="timeline__right">
+                            <span class="timeline__badge timeline__badge--active">Current</span>
+                            <span class="timeline__date">May 2025 – Present</span>
+                        </div>
+                    </div>
+                    <ul class="timeline__bullets">
+                        <li>Managed datasets from IoT, customer behaviour, and online platforms</li>
+                        <li>Designed data pipelines for AI model training</li>
+                        <li>Oversaw data cleaning, labelling, and transformation workflows</li>
+                        <li>Collaborated with AI engineers and product managers on delivery</li>
+                    </ul>
+                    <div class="timeline__tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">ML Pipelines</span>
+                        <span class="tag">Data Engineering</span>
+                        <span class="tag">ETL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="timeline__item reveal-up" style="--delay: 0.1s">
+                <div class="timeline__marker">
+                    <div class="timeline__dot"></div>
+                    <div class="timeline__connector"></div>
+                </div>
+                <div class="timeline__card">
+                    <div class="timeline__top">
+                        <div>
+                            <h3 class="timeline__role">Data Analyst</h3>
+                            <p class="timeline__company">Dulux Nigeria</p>
+                        </div>
+                        <div class="timeline__right">
+                            <span class="timeline__date">Nov 2024 – Oct 2025</span>
+                        </div>
+                    </div>
+                    <ul class="timeline__bullets">
+                        <li>Analysed sales and market data to drive decision-making</li>
+                        <li>Built dashboards and reports using Excel and visualisation tools</li>
+                        <li>Monitored KPIs and generated actionable operational insights</li>
+                    </ul>
+                    <div class="timeline__tags">
+                        <span class="tag">Excel</span>
+                        <span class="tag">Data Analysis</span>
+                        <span class="tag">Dashboards</span>
+                        <span class="tag">KPI Reporting</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job 3 -->
+            <div class="timeline__item timeline__item--last reveal-up" style="--delay: 0.15s">
+                <div class="timeline__marker">
+                    <div class="timeline__dot"></div>
+                </div>
+                <div class="timeline__card">
+                    <div class="timeline__top">
+                        <div>
+                            <h3 class="timeline__role">Data Analyst</h3>
+                            <p class="timeline__company">Ricochet</p>
+                        </div>
+                        <div class="timeline__right">
+                            <span class="timeline__date">Nov 2022 – May 2023</span>
+                        </div>
+                    </div>
+                    <ul class="timeline__bullets">
+                        <li>Blockchain data analysis and performance reporting</li>
+                        <li>Cleaned and processed raw crypto and social data</li>
+                        <li>Ensured data privacy and security compliance</li>
+                    </ul>
+                    <div class="timeline__tags">
+                        <span class="tag">Blockchain</span>
+                        <span class="tag">Crypto Data</span>
+                        <span class="tag">Data Privacy</span>
+                        <span class="tag">Python</span>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /timeline -->
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 03 — SKILLS
+══════════════════════════════════════════════ -->
+<section class="section skills-full" id="section-2" data-section="2">
+
+    <div class="section__inner">
+        <div class="section__header reveal-up">
+            <p class="section__label">Capabilities</p>
+            <h2 class="section__title">Skills &amp; Tools</h2>
+            <img src="{{ url_for('static', filename='img/divider.png') }}"
+                 alt="" class="section__divider" aria-hidden="true">
+        </div>
+
+        <div class="skills-full__grid">
+            {% for cat in skills.categories %}
+            <div class="skills-block reveal-up" style="--delay: {{ loop.index0 * 0.07 }}s">
+                <div class="skills-block__header">
+                    <span class="skills-block__num">0{{ loop.index }}</span>
+                    <h3 class="skills-block__name">{{ cat.name }}</h3>
+                </div>
+                <div class="skills-block__tags">
+                    {% for skill in cat.skills %}
+                    <span class="tag tag--dim">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Stats -->
+        <div class="skills-stats reveal-up">
+            {% for stat in skills.stats %}
+            <div class="stat">
+                <span class="stat__value">{{ stat.value }}</span>
+                <span class="stat__label">{{ stat.label }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 04 — EDUCATION & CERTIFICATIONS
+══════════════════════════════════════════════ -->
+<section class="section education" id="section-3" data-section="3">
+    <div class="education__bg" aria-hidden="true"></div>
+
+    <div class="section__inner">
+        <div class="section__header reveal-up">
+            <p class="section__label">Background</p>
+            <h2 class="section__title">Education &amp; Certifications</h2>
+            <img src="{{ url_for('static', filename='img/divider.png') }}"
+                 alt="" class="section__divider" aria-hidden="true">
+        </div>
+
+        <div class="edu-grid">
+
+            <div class="edu-card reveal-up" style="--delay: 0.00s">
+                <span class="edu-card__year">2019</span>
+                <h3 class="edu-card__degree">BSc Political Science &amp; Public Administration</h3>
+                <p class="edu-card__institution">University of Uyo, Akwa Ibom, Nigeria</p>
+            </div>
+
+            <div class="edu-card reveal-up" style="--delay: 0.07s">
+                <span class="edu-card__year">2020</span>
+                <h3 class="edu-card__degree">Graphics Design</h3>
+                <p class="edu-card__institution">RootHub, Akwa Ibom, Nigeria</p>
+            </div>
+
+            <div class="edu-card reveal-up" style="--delay: 0.14s">
+                <span class="edu-card__year">2020</span>
+                <h3 class="edu-card__degree">Vulnerability Management</h3>
+                <p class="edu-card__institution">Qualys — Certification</p>
+            </div>
+
+            <div class="edu-card reveal-up" style="--delay: 0.21s">
+                <span class="edu-card__year">2022</span>
+                <h3 class="edu-card__degree">Data Analysis</h3>
+                <p class="edu-card__institution">FreeCodeCamp — Certification</p>
+            </div>
+
+            <div class="edu-card reveal-up" style="--delay: 0.28s">
+                <span class="edu-card__year">2023</span>
+                <h3 class="edu-card__degree">Artificial Intelligence &amp; Python</h3>
+                <p class="edu-card__institution">Harvard Online &amp; FreeCodeCamp</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 05 — PUBLICATIONS
+══════════════════════════════════════════════ -->
+<section class="section publications" id="section-4" data-section="4">
+
+    <div class="section__inner">
+        <div class="section__header reveal-up">
+            <p class="section__label">Published Work</p>
+            <h2 class="section__title">Publications &amp; Talks</h2>
+            <img src="{{ url_for('static', filename='img/divider.png') }}"
+                 alt="" class="section__divider" aria-hidden="true">
+        </div>
+
+        <div class="pub-list">
+
+            <div class="pub-item reveal-up" style="--delay: 0.00s">
+                <span class="pub-item__venue">ApacheCon 2020</span>
+                <div class="pub-item__body">
+                    <h3 class="pub-item__title">Managing Transactions on Ethereum with Apache Airflow</h3>
+                    <p class="pub-item__type">Conference Talk</p>
+                </div>
+            </div>
+
+            <div class="pub-item reveal-up" style="--delay: 0.07s">
+                <span class="pub-item__venue">Apache Roadshow 2019</span>
+                <div class="pub-item__body">
+                    <h3 class="pub-item__title">Customer Segmentation with Apache Unomi</h3>
+                    <p class="pub-item__type">Conference Talk</p>
+                </div>
+            </div>
+
+            <div class="pub-item reveal-up" style="--delay: 0.14s">
+                <span class="pub-item__venue">AWS Events 2023</span>
+                <div class="pub-item__body">
+                    <h3 class="pub-item__title">AI and Data Integration in Business Automation</h3>
+                    <p class="pub-item__type">Conference Talk</p>
+                </div>
+            </div>
+
+            <div class="pub-item reveal-up" style="--delay: 0.21s">
+                <span class="pub-item__venue">IEEE GHTC 2022</span>
+                <div class="pub-item__body">
+                    <h3 class="pub-item__title">Medical Data Digitization Challenges</h3>
+                    <p class="pub-item__type">Research Paper</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Final CV CTA -->
+        <div class="pub-cta reveal-up">
+            <p>Want the full picture?</p>
+            <a href="/cv/download" class="btn btn--cv">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Download Full CV
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
